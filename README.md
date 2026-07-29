@@ -1,0 +1,2 @@
+# socialhub-docs
+SocialHub Documentation
