@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17324d">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' http: https:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="mobile.css?v=cart-row1">
+  <link rel="stylesheet" href="mobile.css?v=direct-amount1">
   <title>بزار كل شيء بالمعقول</title>
 </head>
 <body>
@@ -82,6 +82,7 @@
         <div id="cartTabs" class="cartTabs" aria-label="السلال المؤقتة"></div><div id="cartList" class="cart"></div>
         <div id="cartEmpty" class="posEmpty">السلة فارغة. إبحث عن منتج لإضافته.</div>
       </div>
+      <button id="addDirectAmountBtn" class="directAmountFab" type="button" aria-label="إضافة مبلغ مباشر"><span aria-hidden="true">＋</span><b>مبلغ مباشر</b></button>
       <div class="posCheckout card">
         <div class="posSummary"><div><span>الإجمالي</span><strong id="cartTotal">0 دج</strong></div><div><span>المنتجات</span><strong id="cartCount">0</strong></div></div>
         <button id="saleBtn" class="completeSaleBtn bkCheckoutAction" type="button"><span class="bkCheckoutIcon">✓</span><span class="bkButtonCopy"><strong>إتمام البيع</strong><small>تأكيد السلة والانتقال للدفع</small></span><span class="bkButtonArrow">←</span></button>
@@ -127,7 +128,15 @@
         </div>
       </div>
     </div>
-    <div id="scannerModal" class="scannerModal" hidden>
+<div id="directAmountModal" class="quantityModal directAmountModal" hidden>
+      <div class="quantityPanel directAmountPanel">
+        <div class="scannerHead"><strong>إضافة مبلغ مباشر</strong><button id="closeDirectAmountBtn" type="button" aria-label="إغلاق">×</button></div>
+        <label class="quantityLabel">بيان المبلغ<input id="directAmountLabel" type="text" value="مبلغ مباشر" maxlength="60" placeholder="مثلاً: خدمة أو مبلغ إضافي"></label>
+        <label class="quantityLabel">المبلغ بالدينار<input id="directAmountValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="أدخل المبلغ"></label>
+        <button id="saveDirectAmountBtn" class="primary bigBtn" type="button">إضافة إلى السلة</button>
+      </div>
+    </div>
+        <div id="scannerModal" class="scannerModal" hidden>
       <div class="scannerPanel">
         <div class="scannerHead"><strong>مسح الباركود</strong><button id="closeScannerBtn" type="button">×</button></div>
         <div class="scannerViewport">
@@ -414,7 +423,7 @@
   </section>
 </div>
 
-<script src="preview.js?v=cart-row1"></script>
+<script src="preview.js?v=direct-amount1"></script>
 
 
 </body>
