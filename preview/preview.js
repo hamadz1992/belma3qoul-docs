@@ -60,3 +60,21 @@ function applyVisibility(){[['showBackupModule','backupScreen'],['showMovementsM
 function start(){document.documentElement.dataset.uiDesign=localStorage.getItem('bazaar_mobile_ui_design_v1')||'professional';if($('appView'))$('appView').hidden=false;document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!=='homeScreen');refresh();bind();applyVisibility();if($('online'))$('online').textContent='وضع المعاينة';if($('userLabel'))$('userLabel').textContent='حساب تجريبي';if($('shopNameLabel'))$('shopNameLabel').textContent='بزار كل شيء بالمعقول';if($('connectionModeLabel'))$('connectionModeLabel').textContent='معاينة محلية';if($('notificationsPanel'))$('notificationsPanel').hidden=true;}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* Tap ripple feedback for dynamically rendered Android buttons. */
+(function installBazaarButtonRipples(){
+  if(window.__bazaarButtonRipplesInstalled)return;
+  window.__bazaarButtonRipplesInstalled=true;
+  document.addEventListener('pointerdown',event=>{
+    const button=event.target.closest?.('.appShell button');
+    if(!button||button.disabled||button.dataset.noRipple!==undefined)return;
+    const rect=button.getBoundingClientRect();
+    const size=Math.ceil(Math.max(rect.width,rect.height)*2.15);
+    const wave=document.createElement('span');wave.className='bkRippleWave';
+    button.querySelectorAll(':scope > .bkRippleWave').forEach(node=>node.remove());
+    button.style.setProperty('--bk-ripple-x',(event.clientX-rect.left)+'px');
+    button.style.setProperty('--bk-ripple-y',(event.clientY-rect.top)+'px');
+    button.style.setProperty('--bk-ripple-size',size+'px');
+    wave.addEventListener('animationend',()=>wave.remove(),{once:true});button.appendChild(wave);
+  },{passive:true});
+})();
