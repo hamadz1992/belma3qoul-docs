@@ -122,7 +122,7 @@ function openView(v){
 }
 function saleForm(){title.textContent='تسجيل عملية بيع تجريبية';body.innerHTML='<form class="demoForm" id="saleForm"><label>المنتج<select required><option>زيت المائدة 5 لتر — 950 دج</option><option>سكر أبيض 1 كغ — 120 دج</option><option>قهوة 250 غ — 430 دج</option><option>حليب 1 لتر — 140 دج</option></select></label><label>الكمية<input type="number" min="1" value="1" required></label><label>الزبون<select><option>زبون نقدي</option><option>أحمد بن عمر</option><option>سميرة قادري</option><option>محمد صالح</option></select></label><label>طريقة الدفع<select><option>نقدًا</option><option>بالدين</option></select></label><button type="submit">حفظ العملية التجريبية</button></form>' ;modal.classList.add('open')}
 document.addEventListener('click',e=>{
- const card=e.target.closest('#quickActions .card'); if(card){openView(card.dataset.view);return}
+ const card=e.target.closest('#quickActions .card'); if(card){const label=card.querySelector('b')?.textContent?.trim();const views={'المنتجات والمخزون':'المنتجات والمخزون','الزبائن':'الزبائن','المبيعات':'المبيعات','الفواتير':'الفواتير','التقارير':'التقارير','الإعدادات':'الإعدادات'};openView(views[label]||label||'القسم');return}
  const nav=e.target.closest('#bottomNav span');if(nav){const t=nav.textContent.includes('المنتجات')?'المنتجات والمخزون':nav.textContent.includes('المبيعات')?'المبيعات':nav.textContent.includes('الزبائن')?'الزبائن':nav.textContent.includes('المزيد')?'المزيد':'الرئيسية';if(t==='الرئيسية'){window.scrollTo({top:0,behavior:'smooth'});toast('أنت في الصفحة الرئيسية')}else openView(t);return}
  if(e.target.closest('#newSaleBtn')){saleForm();return}
  if(e.target.closest('#menuBtn')){openView('المزيد');return}
