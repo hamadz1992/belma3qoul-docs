@@ -1516,3 +1516,13 @@ input:focus,select:focus,textarea:focus{border-color:#5c9b90;box-shadow:0 0 0 3p
 #saleScreen .previewCartMetric{align-items:center;text-align:center}
 #saleScreen .previewCartMetric strong{color:#17675e;font-size:12px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:380px){#saleScreen .previewCartItem{grid-template-columns:minmax(0,1fr) 54px minmax(82px,auto);gap:7px;padding:11px 0}#saleScreen .previewCartProduct strong{font-size:12px}#saleScreen .previewCartMetric strong{font-size:11px}}
+
+/* Floating action for adding a manual amount to the POS cart. */
+#saleScreen .directAmountFab{position:fixed;right:max(18px,calc((100vw - 560px)/2 + 18px));bottom:calc(env(safe-area-inset-bottom,0px) + 88px);z-index:1000;display:flex;align-items:center;gap:9px;min-height:50px;padding:0 19px;border:0;border-radius:999px;background:linear-gradient(135deg,#167b6c,#105d54);color:#fff;box-shadow:0 9px 24px rgba(16,93,84,.28);font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+#saleScreen .directAmountFab span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.18);font-size:21px;line-height:1}
+#saleScreen .directAmountFab:active{transform:translateY(1px);box-shadow:0 5px 14px rgba(16,93,84,.22)}
+.directAmountPanel{gap:14px}
+.directAmountPanel .quantityLabel{display:flex;flex-direction:column;gap:8px}
+.directAmountPanel input{width:100%;min-height:48px;border:1px solid #dce7e3;border-radius:13px;padding:0 13px;font:inherit;font-size:16px;background:#fff;color:#203d38}
+.directAmountPanel #directAmountValue{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+@media(max-width:380px){#saleScreen .directAmountFab{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);min-height:46px;padding:0 15px}}
