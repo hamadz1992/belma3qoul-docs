@@ -43,11 +43,21 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 90% 8%,#d9f
 .bottom{display:none}
 @media(max-width:700px){.wrap{width:min(100% - 22px,560px)}.topin{height:64px}.intro{margin:17px 0 14px;padding:24px 20px 30px;border-radius:22px;align-items:flex-start;flex-direction:column}.intro h1{font-size:22px}.intro:before{left:-100px;bottom:-135px}.intro:after{left:65px;bottom:-140px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:14px;border-radius:17px}.stat b{font-size:23px}.quick{grid-template-columns:1fr 1fr;gap:9px}.quick .card{padding:12px;gap:9px;min-height:82px}.quick .ico{width:38px;height:38px;border-radius:13px}.bottom{display:flex;position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:4}.bottom span{text-align:center;font-size:10px;color:#637080}.bottom b{display:block;font-size:18px;margin-bottom:3px;color:#087d75}body{padding-bottom:78px}.actions .pill{display:none}.section{margin-top:23px}}
 
+ 
+.interactive{cursor:pointer;transition:transform .18s,box-shadow .18s}.interactive:hover{transform:translateY(-3px);box-shadow:0 12px 28px #173b591b}.bottom span{cursor:pointer}
+#demoModal{display:none;position:fixed;inset:0;background:#10243b88;z-index:20;align-items:center;justify-content:center;padding:16px}
+#demoModal.open{display:flex}.dialog{width:min(560px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 25px 70px #06182b55}
+.dialogHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialogHead h2{margin:0;font-size:19px;color:var(--navy)}
+.close{border:0;background:#f0f3f8;border-radius:10px;padding:8px 12px;font-size:18px}
+.demoTable{width:100%;border-collapse:collapse;font-size:13px}.demoTable td,.demoTable th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right}
+.demoForm{display:grid;gap:11px}.demoForm label{font-size:12px;color:var(--muted)}.demoForm input,.demoForm select{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:5px;font:inherit}
+.demoForm button{padding:12px;border:0;border-radius:12px;background:linear-gradient(110deg,#ffc65d,#f0a52c);font:inherit;font-weight:bold;color:#38270c}
+#demoToast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#173b59;color:#fff;padding:12px 18px;border-radius:14px;z-index:30;display:none;font-size:13px;box-shadow:0 8px 24px #10243b44}
 </style></head>
 <body>
-<header class="top"><div class="wrap topin"><div class="brand"><div class="logo">ب</div><div>BazaarKolchi<small>إدارة محلك بسهولة</small></div></div><div class="actions"><span class="pill">متصل ✓</span><button class="pill">☰ القائمة</button></div></div></header>
+<header class="top"><div class="wrap topin"><div class="brand"><div class="logo">ب</div><div>BazaarKolchi<small>إدارة محلك بسهولة</small></div></div><div class="actions"><span class="pill">متصل ✓</span><button class="pill" id="menuBtn">☰ القائمة</button></div></div></header>
 <main class="wrap">
-<div class="intro"><div><h1>صباح الخير 👋</h1><div class="muted">نظرة سريعة على نشاط محلك اليوم · الخميس 11 ديسمبر</div></div><button class="btn primary">＋ عملية جديدة</button></div>
+<div class="intro"><div><h1>صباح الخير 👋</h1><div class="muted">نظرة سريعة على نشاط محلك اليوم · الخميس 11 ديسمبر</div></div><button class="btn primary" id="newSaleBtn">＋ عملية جديدة</button></div>
 <div class="stats">
 <div class="card stat"><div><span class="muted">إجمالي المنتجات</span><b>128</b></div><div class="ico">▦</div></div>
 <div class="card stat"><div><span class="muted">الزبائن</span><b>54</b></div><div class="ico">♙</div></div>
@@ -55,7 +65,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 90% 8%,#d9f
 <div class="card stat"><div><span class="muted">المبالغ المستحقة</span><b>8,500 دج</b></div><div class="ico">◷</div></div>
 </div>
 <div class="section"><h2>الوصول السريع</h2><span class="muted">الأقسام الأساسية</span></div>
-<div class="quick">
+<div class="quick" id="quickActions">
 <div class="card"><div class="ico">▣</div><div><b>المنتجات والمخزون</b><small>إدارة السلع والأسعار</small></div></div>
 <div class="card"><div class="ico">♙</div><div><b>الزبائن</b><small>ملفات وأرقام الاتصال</small></div></div>
 <div class="card"><div class="ico">⇄</div><div><b>المبيعات</b><small>متابعة عمليات البيع</small></div></div>
@@ -91,5 +101,36 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 90% 8%,#d9f
 <div class="row"><div><b>عملية بيع</b><div class="muted">تم تسجيل عملية جديدة</div></div><span class="tag">مكتمل</span></div>
 </div><p class="hint">بيانات تجريبية بالكامل — لا يوجد اتصال بقاعدة البيانات ولا تؤثر على بيانات محلك.</p>
 </main>
-<nav class="bottom"><span><b>⌂</b>الرئيسية</span><span><b>▦</b>المنتجات</span><span><b>⇄</b>المبيعات</span><span><b>♙</b>الزبائن</span><span><b>☰</b>المزيد</span></nav>
+<nav class="bottom" id="bottomNav"><span><b>⌂</b>الرئيسية</span><span><b>▦</b>المنتجات</span><span><b>⇄</b>المبيعات</span><span><b>♙</b>الزبائن</span><span><b>☰</b>المزيد</span></nav>
+<div id="demoModal" role="dialog" aria-modal="true"><div class="dialog"><div class="dialogHead"><h2 id="modalTitle">تفاصيل</h2><button class="close" id="closeModal">✕</button></div><div id="modalBody"></div></div></div><div id="demoToast"></div>
+<script>
+const demoData={
+"المنتجات والمخزون":{head:["المنتج","السعر","المخزون"],rows:[["زيت المائدة 5 لتر","950 دج","24"],["سكر أبيض 1 كغ","120 دج","8"],["قهوة 250 غ","430 دج","37"],["حليب 1 لتر","140 دج","0"]]},
+"الزبائن":{head:["الزبون","الهاتف","الرصيد"],rows:[["أحمد بن عمر","0550 12 34 56","0 دج"],["سميرة قادري","0661 23 45 67","0 دج"],["محمد صالح","0770 98 76 54","3,250 دج"]]},
+"المبيعات":{head:["رقم العملية","الزبون","الإجمالي"],rows:[["V-1024","أحمد بن عمر","2,140 دج"],["V-1023","سميرة قادري","1,380 دج"],["V-1022","محمد صالح","3,250 دج"]]},
+"الفواتير":{head:["الفاتورة","التاريخ","المبلغ"],rows:[["V-1024","11/12/2026","2,140 دج"],["V-1023","11/12/2026","1,380 دج"],["V-1022","10/12/2026","3,250 دج"]]}
+};
+const modal=document.getElementById('demoModal'), body=document.getElementById('modalBody'), title=document.getElementById('modalTitle');
+function toast(t){const x=document.getElementById('demoToast');x.textContent=t;x.style.display='block';clearTimeout(window.demoToastTimer);window.demoToastTimer=setTimeout(()=>x.style.display='none',2600)}
+function openView(v){
+ title.textContent=v;
+ if(demoData[v]){const d=demoData[v];body.innerHTML='<table class="demoTable"><thead><tr>'+d.head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="muted">هذه سجلات تجريبية قابلة للعرض فقط.</p>'}
+ else if(v==='التقارير'){body.innerHTML='<div class="stats"><div class="card"><span class="muted">مبيعات اليوم</span><b>12,450 دج</b></div><div class="card"><span class="muted">المشتريات</span><b>7,200 دج</b></div></div><p>صافي الربح التقديري: <b>5,250 دج</b></p><p class="muted">أرقام توضيحية وليست محاسبة فعلية.</p>'}
+ else if(v==='الإعدادات'||v==='المزيد'){body.innerHTML='<p>إعدادات المعاينة التجريبية</p><button class="btn" id="resetDemo">إعادة ضبط بيانات العرض</button><p class="muted">لا يتم حفظ أي تغيير على خادم أو قاعدة بيانات.</p>'}
+ else {body.innerHTML='<p>اختر قسمًا من القائمة لعرض بياناته التجريبية.</p>'}
+ modal.classList.add('open');
+}
+function saleForm(){title.textContent='تسجيل عملية بيع تجريبية';body.innerHTML='<form class="demoForm" id="saleForm"><label>المنتج<select required><option>زيت المائدة 5 لتر — 950 دج</option><option>سكر أبيض 1 كغ — 120 دج</option><option>قهوة 250 غ — 430 دج</option><option>حليب 1 لتر — 140 دج</option></select></label><label>الكمية<input type="number" min="1" value="1" required></label><label>الزبون<select><option>زبون نقدي</option><option>أحمد بن عمر</option><option>سميرة قادري</option><option>محمد صالح</option></select></label><label>طريقة الدفع<select><option>نقدًا</option><option>بالدين</option></select></label><button type="submit">حفظ العملية التجريبية</button></form>' ;modal.classList.add('open')}
+document.addEventListener('click',e=>{
+ const card=e.target.closest('#quickActions .card'); if(card){openView(card.dataset.view);return}
+ const nav=e.target.closest('#bottomNav span');if(nav){const t=nav.textContent.includes('المنتجات')?'المنتجات والمخزون':nav.textContent.includes('المبيعات')?'المبيعات':nav.textContent.includes('الزبائن')?'الزبائن':nav.textContent.includes('المزيد')?'المزيد':'الرئيسية';if(t==='الرئيسية'){window.scrollTo({top:0,behavior:'smooth'});toast('أنت في الصفحة الرئيسية')}else openView(t);return}
+ if(e.target.closest('#newSaleBtn')){saleForm();return}
+ if(e.target.closest('#menuBtn')){openView('المزيد');return}
+ if(e.target.closest('#closeModal')||e.target===modal){modal.classList.remove('open');return}
+ if(e.target.closest('#resetDemo')){modal.classList.remove('open');toast('تمت إعادة ضبط عرض البيانات التجريبية');return}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='saleForm'){e.preventDefault();modal.classList.remove('open');toast('تم تسجيل عملية بيع تجريبية بنجاح — لم تُحفظ أي بيانات حقيقية')}});
+document.querySelectorAll('.stats .stat').forEach((el,i)=>{el.classList.add('interactive');el.addEventListener('click',()=>openView(['المنتجات والمخزون','الزبائن','المبيعات','التقارير'][i]))});
+document.querySelectorAll('.list .row').forEach(el=>{el.classList.add('interactive');el.addEventListener('click',()=>toast('عنصر تجريبي للعرض فقط'))});
+</script>
 </body></html>
