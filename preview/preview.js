@@ -26,6 +26,16 @@ function renderFavoriteProducts(){
  const count=$('favoriteProductsCount');if(count)count.textContent=String(rows.length);
  el.innerHTML=rows.map(({p,i})=>'<button class="favoriteProductChip" type="button" data-demo-action="product:'+i+'"><span>'+p[0]+'</span><b>'+p[1]+' دج</b><i aria-hidden="true">+</i></button>').join('')||'<p class="subtle">لا توجد سلع مفضلة. أضفها من نجمة المنتج.</p>';
 }
+function renderProductSearchResults(query){
+ const el=$('productSearchResults');if(!el)return;
+ const q=String(query||'').trim().toLocaleLowerCase('ar');
+ if(!q){el.innerHTML='';el.hidden=true;return}
+ const matches=demo.products.map((p,i)=>({p,i})).filter(({p})=>p.some(value=>String(value).toLocaleLowerCase('ar').includes(q)));
+ if(!matches.length){el.innerHTML='<p class="empty">لا توجد منتجات مطابقة.</p>';el.hidden=false;return}
+ const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ el.innerHTML=matches.map(({p,i})=>'<button type="button" class="productRow" data-search-product="'+i+'"><span class="productRowName">'+esc(p[0])+'</span><span class="productRowPrice">'+esc(p[1])+' دج</span><span class="productRowStock '+(Number(p[2])>0?'available':'low')+'">المخزون: '+esc(p[2])+'</span></button>').join('');
+ el.hidden=false;
+}
 function renderCustomers(){const html=demo.customers.map((p,i)=>card(p[0],p[1]+' • الرصيد '+p[2]+' دج','customer:'+i)).join('');if($('customersList'))$('customersList').innerHTML=html}
 function renderSales(){const rows=[...demo.sales,...demo.invoices];if($('salesManagementList'))$('salesManagementList').innerHTML=rows.map(x=>card(x[0],x[1]+' • '+x[2],'sale')).join('');if($('todayInvoicesList'))$('todayInvoicesList').innerHTML=rows.map(x=>card(x[0],x[1]+' • '+x[2],'sale')).join('');if($('invoiceCountLabel'))$('invoiceCountLabel').textContent=rows.length;if($('todayInvoiceCount'))$('todayInvoiceCount').textContent=rows.length}
 function renderExpenses(){if($('expensesList'))$('expensesList').innerHTML=demo.expenses.map(x=>card(x[0],x[1]+' • '+x[2],'expense')).join('')}
@@ -40,6 +50,7 @@ function openOverlay(id){if($(id))$(id).hidden=false}
 function closeOverlays(){['paymentModal','quantityModal','scannerModal','notificationsPanel','favoritesModal','directAmountModal'].forEach(id=>{if($(id))$(id).hidden=true})}
 function bind(){document.addEventListener('click',e=>{
  const tab=e.target.closest('[data-tab]');if(tab){e.preventDefault();go(tab.dataset.tab);return}
+ const searchProduct=e.target.closest('[data-search-product]');if(searchProduct){const p=demo.products[Number(searchProduct.dataset.searchProduct)];if(p){demo.cart.push([p[0],p[1],1]);const input=$('productSearch');if(input)input.value='';renderProductSearchResults('');renderCart();toast('أضيف '+p[0]+' إلى السلة التجريبية')}return}
  const favoriteToggle=e.target.closest('[data-favorite-product]');if(favoriteToggle){const index=Number(favoriteToggle.dataset.favoriteProduct);if(favoriteProductIds.has(index))favoriteProductIds.delete(index);else favoriteProductIds.add(index);renderProducts();toast(favoriteProductIds.has(index)?'أضيفت السلعة إلى المفضلة':'أزيلت السلعة من المفضلة');return}
  const row=e.target.closest('[data-demo-action]');if(row){const a=row.dataset.demoAction;if(a.startsWith('product:')){const p=demo.products[Number(a.split(':')[1])];demo.cart.push([p[0],p[1],1]);renderCart();toast('أضيف '+p[0]+' إلى السلة التجريبية')}else if(a.startsWith('customer:')){const p=demo.customers[Number(a.split(':')[1])];if($('saleCustomer'))$('saleCustomer').value=p[0];toast('تم اختيار '+p[0]+' في المعاينة')}else toast('سجل تجريبي للعرض فقط');return}
  const qtyButton=e.target.closest('[data-cart-qty]');if(qtyButton){const index=Number(qtyButton.dataset.cartIndex);const item=demo.cart[index];if(item){item[2]=Math.max(1,Number(item[2]||1)+Number(qtyButton.dataset.cartQty));renderCart()}return}
