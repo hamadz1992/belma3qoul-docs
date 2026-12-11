@@ -1544,3 +1544,32 @@ input:focus,select:focus,textarea:focus{border-color:#5c9b90;box-shadow:0 0 0 3p
 #saleScreen .productSearchResultMeta b{color:#17675e;font-size:12px;font-weight:950}
 #saleScreen .productSearchResultMeta small{color:#81918c;font-size:10px;font-weight:700}
 #saleScreen .productSearchEmpty{padding:15px;text-align:center;color:#82918d;font-size:12px;font-weight:800}
+
+
+/* Top bar spacing fix mirrored from the Android mobile interface. */
+.topbar{gap:12px;padding-inline:14px}
+.topbarIdentity{gap:10px;flex:1 1 auto;min-width:0}
+.topShop{min-width:0;flex:1}
+.topShop strong,.topShop small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topShop strong{max-width:clamp(76px,24vw,190px)}
+.topbarActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
+.topbar .topIcon{flex:0 0 38px;width:38px;min-width:38px;height:38px;min-height:38px}
+.topbar .topConnection{flex:0 0 auto;margin-inline-end:2px}
+@media(max-width:390px){
+  .topbar{gap:8px;padding-inline:10px}
+  .topbarIdentity{gap:8px}
+  .topbarMark{width:36px;height:36px}
+  .topShop strong{max-width:clamp(62px,21vw,90px);font-size:13px}
+  .topbarActions{gap:6px}
+  .topbar .topIcon{flex-basis:34px;width:34px;min-width:34px;height:34px;min-height:34px}
+  .topbar .topConnection{font-size:8px;padding:5px 6px}
+}
+@media(max-width:340px){
+  .topbar{gap:6px;padding-inline:8px}
+  .topbarIdentity{gap:6px}
+  .topbarMark{width:32px;height:32px;border-radius:10px}
+  .topShop strong{max-width:58px;font-size:12px}
+  .topbarActions{gap:5px}
+  .topbar .topIcon{flex-basis:31px;width:31px;min-width:31px;height:32px;min-height:32px;border-radius:10px;font-size:15px}
+  .topbar .topConnection{font-size:7px;padding:4px 5px}
+}
