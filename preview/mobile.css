@@ -1526,3 +1526,11 @@ input:focus,select:focus,textarea:focus{border-color:#5c9b90;box-shadow:0 0 0 3p
 .directAmountPanel input{width:100%;min-height:48px;border:1px solid #dce7e3;border-radius:13px;padding:0 13px;font:inherit;font-size:16px;background:#fff;color:#203d38}
 .directAmountPanel #directAmountValue{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
 @media(max-width:380px){#saleScreen .directAmountFab{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);min-height:46px;padding:0 15px}}
+
+/* Editable quantity control inside each POS cart row. */
+#saleScreen .cartQuantityControl{display:flex;align-items:center;justify-content:center;gap:3px;direction:ltr}
+#saleScreen .cartQtyBtn{display:grid;place-items:center;width:27px;min-width:27px;height:30px;min-height:30px;padding:0;border:1px solid #d8e7e3!important;border-radius:8px!important;background:#edf5f2!important;color:#17675e!important;font-size:17px;font-weight:950;line-height:1;box-shadow:none!important}
+#saleScreen .cartQuantityInput{width:39px;min-width:39px;height:30px;min-height:30px;padding:2px 3px;border:1px solid #cfe0da;border-radius:8px;background:#fff;color:#17675e;text-align:center;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;appearance:textfield}
+#saleScreen .cartQuantityInput::-webkit-inner-spin-button,#saleScreen .cartQuantityInput::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#saleScreen .previewCartQuantity{align-items:center}
+@media(max-width:380px){#saleScreen .cartQtyBtn{width:24px;min-width:24px;height:28px;min-height:28px}#saleScreen .cartQuantityInput{width:34px;min-width:34px;height:28px;min-height:28px}#saleScreen .cartQuantityControl{gap:2px}}
