@@ -17,7 +17,7 @@ function card(title,detail,action){return '<button type="button" class="demoRow"
 const favoriteProductIds=new Set([0,2]);
 function renderProducts(){
  const html=demo.products.map((p,i)=>'<div class="previewProductRow">'+card(p[0],p[1]+' دج • المخزون '+p[2],'product:'+i)+'<button class="previewFavoriteToggle '+(favoriteProductIds.has(i)?'active':'')+'" type="button" data-favorite-product="'+i+'" aria-label="تبديل المفضلة">'+(favoriteProductIds.has(i)?'★':'☆')+'</button></div>').join('');
- ['productsList','productsListInventory','barcodeLabelProducts'].forEach(id=>{if($(id))$(id).innerHTML=html||'<p class="subtle">لا توجد منتجات.</p>'});
+ ['productsListInventory','barcodeLabelProducts'].forEach(id=>{if($(id))$(id).innerHTML=html||'<p class="subtle">لا توجد منتجات.</p>'});
  renderFavoriteProducts();
 }
 function renderFavoriteProducts(){
